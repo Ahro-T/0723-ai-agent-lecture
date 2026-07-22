@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="기업 대표와 실무 책임자를 위한 AI 에이전트 실전 입문 강의 자료">
+  <meta name="theme-color" content="#f4f0e6">
+  <title>AI 에이전트 실전 입문 — 2026.07.23</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <header class="site-header" id="top">
+    <div class="progress-track" aria-hidden="true"><span id="reading-progress"></span></div>
+    <div class="header-inner">
+      <a class="wordmark" href="#opening" aria-label="AI 에이전트 실전 입문 처음으로">
+        <span class="wordmark-kicker">EXECUTIVE BRIEFING</span>
+        <strong>AI 에이전트 실전 입문</strong>
+      </a>
+
+      <div class="section-status" aria-live="polite">
+        <span class="status-label">현재</span>
+        <strong id="current-section">오프닝</strong>
+        <span id="section-count">1 / 13</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="control-button" id="presentation-toggle" type="button" aria-pressed="false">
+          발표 모드
+        </button>
+        <button class="control-button" id="fullscreen-toggle" type="button">
+          전체화면
+        </button>
+        <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-label">목차</span>
+          <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="강의 목차">
+      <div class="nav-scroll">
+        <a href="#opening">오프닝</a>
+        <a href="#conclusion">오늘의 결론</a>
+        <a href="#difference">챗봇 vs 에이전트</a>
+        <a href="#loop">작동 구조</a>
+        <a href="#cases">업무 사례</a>
+        <a href="#demos">실전 데모</a>
+        <a href="#guardrails">맡기면 안 되는 일</a>
+        <a href="#permissions">권한 사다리</a>
+        <a href="#pilot">파일럿 선택</a>
+        <a href="#roi">ROI 계산</a>
+        <a href="#roadmap">30일 로드맵</a>
+        <a href="#tomorrow">내일 할 일</a>
+        <a href="#qa">Q&amp;A</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="chapter hero" id="opening" data-title="오프닝" tabindex="-1">
+      <div class="section-number" aria-hidden="true">01</div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">2026. 07. 23 · 기업인 대상 실전 강의</p>
+          <h1>AI는 답하는 도구에서<br><em>일을 끝내는 동료</em>로<br>이동하고 있습니다.</h1>
+          <p class="hero-lead">오늘의 목표는 기술을 많이 아는 것이 아닙니다. 우리 회사에서 <strong>작게 맡겨 보고, 안전하게 검증할 업무 하나</strong>를 고르는 것입니다.</p>
+          <p class="presenter-name">강사명 · 소속</p>
+        </div>
+        <aside class="hero-agenda" aria-label="오늘 가져갈 것">
+          <p class="side-label">오늘 가져갈 것</p>
+          <ol>
+            <li><span>구분</span> 챗봇과 에이전트를 한 문장으로 설명하기</li>
+            <li><span>판단</span> 맡겨도 되는 일과 안 되는 일 가르기</li>
+            <li><span>선택</span> 첫 파일럿 후보 한 가지 정하기</li>
+            <li><span>실행</span> 30일 도입 순서 가져가기</li>
+          </ol>
+        </aside>
+      </div>
+      <div class="opening-question">
+        <span>시작 질문</span>
+        <p>“우리 조직에서 매주 반복되지만, 아무도 좋아하지 않는 일은 무엇입니까?”</p>
+      </div>
+      <p class="speaker-cue"><strong>진행 제안</strong> 참석자에게 업무 하나를 메모하게 하십시오. 마지막에 그 업무가 파일럿에 적합한지 다시 판단합니다.</p>
+    </section>
+
+    <section class="chapter thesis" id="conclusion" data-title="오늘의 결론" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">THE TAKEAWAY</span><h2>오늘의 결론부터</h2></div>
+        <p class="section-intro">에이전트 도입은 “가장 똑똑한 AI 찾기”가 아니라 <strong>업무·권한·검증을 다시 설계하는 일</strong>입니다.</p>
+      </div>
+
+      <div class="manifesto">
+        <p><span>01</span> 크게 자동화하지 말고, <strong>작게 위임</strong>한다.</p>
+        <p><span>02</span> 말 잘하는지보다, <strong>근거와 결과물</strong>을 본다.</p>
+        <p><span>03</span> 처음에는 실행권보다 <strong>읽기와 초안 권한</strong>을 준다.</p>
+        <p><span>04</span> 성공 기준은 “신기함”이 아니라 <strong>덜 걸리고, 덜 틀리고, 추적 가능함</strong>이다.</p>
+      </div>
+
+      <blockquote class="pull-quote">
+        <p>“AI에게 일을 맡기는 순간, 프롬프트보다 먼저 필요한 것은 결재선입니다.”</p>
+      </blockquote>
+    </section>
+
+    <section class="chapter" id="difference" data-title="챗봇 vs 에이전트" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">CONCEPT</span><h2>대답하는 AI와<br>끝까지 수행하는 AI</h2></div>
+        <p class="section-intro">둘 다 대화창처럼 보일 수 있습니다. 차이는 화면이 아니라 <strong>업무에 대한 책임 범위</strong>입니다.</p>
+      </div>
+
+      <div class="comparison" role="group" aria-label="챗봇과 에이전트 비교">
+        <article class="comparison-side chatbot">
+          <p class="comparison-label">챗봇</p>
+          <h3>질문 → 답변</h3>
+          <div class="conversation">
+            <p class="bubble user">이번 주 고객 이슈를 요약해 줘.</p>
+            <p class="bubble system">자료를 붙여 주시면 요약하겠습니다.</p>
+          </div>
+          <ul class="plain-list">
+            <li>사람이 필요한 자료를 가져온다</li>
+            <li>한 번의 요청에 한 번 답한다</li>
+            <li>결과를 실제 업무에 옮기는 것은 사람이다</li>
+          </ul>
+        </article>
+
+        <div class="versus" aria-hidden="true">VS</div>
+
+        <article class="comparison-side agent">
+          <p class="comparison-label">에이전트</p>
+          <h3>목표 → 결과물</h3>
+          <div class="agent-task">
+            <p><strong>목표</strong> 월요일 임원회의 브리핑 완성</p>
+            <ol>
+              <li>승인된 시스템에서 자료 수집</li>
+              <li>이슈 분류와 우선순위 제안</li>
+              <li>근거 링크가 있는 초안 작성</li>
+              <li>누락 여부 확인 후 사람에게 제출</li>
+            </ol>
+          </div>
+          <ul class="plain-list">
+            <li>허용된 도구로 필요한 자료를 찾는다</li>
+            <li>여러 단계를 계획하고 이어서 수행한다</li>
+            <li>정해진 완료 조건까지 반복하고 보고한다</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="definition-strip">
+        <strong>한 문장 정의</strong>
+        <p>AI 에이전트는 <em>주어진 목표를 위해 계획을 세우고, 허용된 도구를 사용하며, 결과를 검증해 완료 상태까지 나아가는 소프트웨어</em>입니다.</p>
+      </div>
+    </section>
+
+    <section class="chapter loop-section" id="loop" data-title="에이전트 작동 구조" tabindex="-1">
+      <div class="section-heading light-heading">
+        <div><span class="section-kicker">HOW IT WORKS</span><h2>목표 → 계획 → 도구 → 검증</h2></div>
+        <p class="section-intro">좋은 에이전트는 한 번에 정답을 뱉지 않습니다. 작업 상태를 보고, 다음 행동을 고르고, 결과를 확인합니다.</p>
+      </div>
+
+      <div class="loop-diagram" aria-label="에이전트 순환 구조">
+        <article class="loop-step goal-step">
+          <span class="loop-index">1</span>
+          <h3>목표</h3>
+          <p>완료 기준과 금지선을 명확히 받습니다.</p>
+          <small>“근거 링크가 있는 1쪽 브리핑 초안”</small>
+        </article>
+        <span class="loop-arrow" aria-hidden="true">→</span>
+        <article class="loop-step">
+          <span class="loop-index">2</span>
+          <h3>계획</h3>
+          <p>할 일을 쪼개고 순서를 정합니다.</p>
+          <small>수집 → 비교 → 작성 → 누락 확인</small>
+        </article>
+        <span class="loop-arrow" aria-hidden="true">→</span>
+        <article class="loop-step tool-step">
+          <span class="loop-index">3</span>
+          <h3>도구</h3>
+          <p>허용된 시스템을 읽거나 조작합니다.</p>
+          <small>메일 · 문서 · CRM · 웹 · 캘린더</small>
+        </article>
+        <span class="loop-arrow" aria-hidden="true">→</span>
+        <article class="loop-step verify-step">
+          <span class="loop-index">4</span>
+          <h3>검증</h3>
+          <p>근거, 형식, 누락, 권한을 확인합니다.</p>
+          <small>미달이면 계획으로 돌아갑니다</small>
+        </article>
+      </div>
+
+      <div class="loop-foundation">
+        <div><strong>상태 / 기억</strong><span>지금 어디까지 했는가</span></div>
+        <div><strong>정책 / 권한</strong><span>무엇을 어디까지 해도 되는가</span></div>
+        <div><strong>사람의 승인</strong><span>어느 지점에서 멈춰야 하는가</span></div>
+      </div>
+
+      <div class="two-column-note">
+        <p><strong>에이전트가 좋아지는 질문</strong><br>“알아서 잘해”가 아니라 “어떤 자료를 쓰고, 무엇을 만들고, 언제 멈추며, 누가 승인하는가?”</p>
+        <p><strong>실패를 줄이는 관찰 지점</strong><br>최종 답만 보지 말고 사용한 출처, 도구 호출 기록, 중간 판단, 승인 이력을 함께 남깁니다.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="cases" data-title="기업 업무 적용 사례" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">USE CASES</span><h2>부서가 아니라<br>업무 흐름으로 찾기</h2></div>
+        <p class="section-intro">좋은 후보는 대개 <strong>반복되고, 자료 위치가 분명하고, 결과 형식을 합의할 수 있는 일</strong>입니다.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="업무 사례 필터">
+        <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="filter-button" data-filter="executive" aria-pressed="false">대표·임원</button>
+        <button type="button" class="filter-button" data-filter="sales" aria-pressed="false">영업</button>
+        <button type="button" class="filter-button" data-filter="finance" aria-pressed="false">재무</button>
+        <button type="button" class="filter-button" data-filter="operations" aria-pressed="false">운영</button>
+        <button type="button" class="filter-button" data-filter="support" aria-pressed="false">고객지원</button>
+      </div>
+
+      <div class="case-list" id="case-list" aria-live="polite">
+        <article class="case-item" data-category="executive">
+          <div class="case-owner">대표·임원</div>
+          <div><h3>아침 의사결정 브리핑</h3><p>전날 핵심 메일, 캘린더, 지정 지표를 읽고 오늘 결정할 사안과 미결 질문을 한 화면에 정리합니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>우선순위 확정, 지시 발행</span></div>
+        </article>
+        <article class="case-item" data-category="executive">
+          <div class="case-owner">대표·임원</div>
+          <div><h3>회의 전 쟁점 지도</h3><p>지난 회의 결정, 후속 업무, 관련 문서를 연결해 합의된 것과 충돌하는 것을 구분합니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>민감한 맥락 판단, 협상</span></div>
+        </article>
+        <article class="case-item" data-category="sales">
+          <div class="case-owner">영업</div>
+          <div><h3>상담 전 고객 리서치</h3><p>공개 정보와 CRM 기록을 모아 고객 변화, 기존 접점, 확인할 가설을 근거 링크와 함께 준비합니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>접근 전략 선택, 관계 형성</span></div>
+        </article>
+        <article class="case-item" data-category="sales">
+          <div class="case-owner">영업</div>
+          <div><h3>상담 후 후속 초안</h3><p>승인된 회의 기록에서 요구사항과 약속을 추출해 CRM 업데이트와 후속 메일 초안을 만듭니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>조건 검토, 발송 승인</span></div>
+        </article>
+        <article class="case-item" data-category="finance">
+          <div class="case-owner">재무</div>
+          <div><h3>증빙 누락 점검</h3><p>정해진 폴더와 양식에서 거래 내역과 증빙 연결 여부를 확인하고 누락 목록을 담당자별로 정리합니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>회계 판단, 예외 승인</span></div>
+        </article>
+        <article class="case-item" data-category="finance">
+          <div class="case-owner">재무</div>
+          <div><h3>예산 차이 설명 초안</h3><p>계획 대비 실제 내역을 지정 기준으로 분류하고 차이가 큰 항목에 확인 질문을 붙입니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>원인 확정, 공시·보고</span></div>
+        </article>
+        <article class="case-item" data-category="operations">
+          <div class="case-owner">운영</div>
+          <div><h3>공고·입찰 모니터링</h3><p>지정 사이트를 정기 확인해 자격 조건, 마감, 준비 서류를 비교표로 만들고 변경점을 알립니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>참여 결정, 제출 승인</span></div>
+        </article>
+        <article class="case-item" data-category="operations">
+          <div class="case-owner">운영</div>
+          <div><h3>표준 운영 점검</h3><p>작업 기록을 체크리스트와 대조해 누락과 예외를 표시하고 담당자에게 확인 요청 초안을 만듭니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>현장 확인, 시정 조치</span></div>
+        </article>
+        <article class="case-item" data-category="support">
+          <div class="case-owner">고객지원</div>
+          <div><h3>문의 분류와 답변 초안</h3><p>문의 의도와 긴급도를 분류하고 승인된 지식 문서만 근거로 답변 초안을 작성합니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>예외·감정 대응, 발송</span></div>
+        </article>
+        <article class="case-item" data-category="support">
+          <div class="case-owner">고객지원</div>
+          <div><h3>반복 이슈 조기 감지</h3><p>문의 기록에서 비슷한 증상을 묶어 증가한 주제와 영향을 요약하고 제품팀 전달안을 만듭니다.</p></div>
+          <div class="case-boundary"><strong>사람이 할 일</strong><span>원인 판단, 고객 공지</span></div>
+        </article>
+      </div>
+      <p class="filter-status" id="filter-status">전체 10개 사례를 표시하고 있습니다.</p>
+    </section>
+
+    <section class="chapter demo-section" id="demos" data-title="실전 데모 시나리오" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">LIVE DEMO</span><h2>말보다 흐름을 보여주는<br>세 가지 데모</h2></div>
+        <p class="section-intro">데모에서는 화려한 답보다 <strong>입력 범위, 도구 사용, 중간 확인, 사람의 승인</strong>을 보여주십시오.</p>
+      </div>
+
+      <div class="demo-stack">
+        <article class="demo-row">
+          <div class="demo-id"><span>DEMO A</span><strong>일정 브리핑</strong><small>개인 생산성</small></div>
+          <div class="demo-flow">
+            <p><b>목표</b> 오늘 회의별 준비사항을 한 화면에 정리</p>
+            <ol>
+              <li>캘린더 읽기</li><li>관련 메일·문서 찾기</li><li>결정할 질문 표시</li><li>출처와 함께 초안 제출</li>
+            </ol>
+          </div>
+          <div class="demo-proof"><b>관찰 포인트</b><p>어떤 일정까지 읽었는가? 관련 없는 개인 일정은 배제했는가?</p></div>
+        </article>
+        <article class="demo-row featured-demo">
+          <div class="demo-id"><span>DEMO B</span><strong>시장·공고 조사</strong><small>정보 탐색</small></div>
+          <div class="demo-flow">
+            <p><b>목표</b> 우리 조건에 맞는 공고 후보와 제외 이유 정리</p>
+            <ol>
+              <li>지정 사이트 검색</li><li>자격·마감 추출</li><li>조건표와 대조</li><li>원문 링크가 있는 비교표 작성</li>
+            </ol>
+          </div>
+          <div class="demo-proof"><b>관찰 포인트</b><p>검색하지 못한 범위를 밝혔는가? 요약이 원문과 일치하는가?</p></div>
+        </article>
+        <article class="demo-row">
+          <div class="demo-id"><span>DEMO C</span><strong>반복 업무 자동화</strong><small>업무 연결</small></div>
+          <div class="demo-flow">
+            <p><b>목표</b> 새 요청을 분류하고 담당자별 처리 초안 만들기</p>
+            <ol>
+              <li>새 요청 읽기</li><li>기준표로 분류</li><li>업무 카드 초안 생성</li><li>사람 승인 뒤 등록</li>
+            </ol>
+          </div>
+          <div class="demo-proof"><b>관찰 포인트</b><p>모호한 요청은 멈췄는가? 승인 전에는 외부 변경이 없는가?</p></div>
+        </article>
+      </div>
+
+      <div class="demo-script">
+        <strong>발표자가 반복할 문장</strong>
+        <p>“지금 보실 것은 AI의 말솜씨가 아니라, <u>무엇을 읽고 → 무슨 행동을 했고 → 어디서 사람에게 멈췄는지</u>입니다.”</p>
+      </div>
+    </section>
+
+    <section class="chapter risk-section" id="guardrails" data-title="맡기면 안 되는 일" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">RED LINES</span><h2>처음부터 맡기면<br>안 되는 일</h2></div>
+        <p class="section-intro">AI의 오류는 문장 하나로 끝나지 않습니다. 도구와 권한이 연결되면 <strong>오류가 행동으로 확대</strong>될 수 있습니다.</p>
+      </div>
+
+      <div class="risk-ledger">
+        <article>
+          <span class="risk-code">판단</span>
+          <h3>되돌리기 어려운 최종 결정</h3>
+          <p>채용·해고, 신용·가격 차별, 법률·의료 판단처럼 권리와 안전에 직접 영향을 주는 결정.</p>
+          <strong>대신</strong><span>자료 정리와 검토 질문까지만 맡긴다.</span>
+        </article>
+        <article>
+          <span class="risk-code">자금</span>
+          <h3>무제한 송금·구매·환불</h3>
+          <p>금액, 대상, 빈도 제한 없이 계좌나 결제 수단을 조작하는 일.</p>
+          <strong>대신</strong><span>요청서 초안과 이상 항목 표시까지만 맡긴다.</span>
+        </article>
+        <article>
+          <span class="risk-code">대외</span>
+          <h3>검토 없는 외부 발신</h3>
+          <p>계약, 공시, 보도자료, 사과문, 고객 보상처럼 회사 책임이 발생하는 발신.</p>
+          <strong>대신</strong><span>승인된 자료로 초안을 만들고 책임자가 발송한다.</span>
+        </article>
+        <article>
+          <span class="risk-code">정보</span>
+          <h3>출처 불명 자료와 민감정보 혼합</h3>
+          <p>영업비밀, 개인정보, 고객 자료를 공개 서비스나 검증되지 않은 연결에 넣는 일.</p>
+          <strong>대신</strong><span>허용 데이터, 보관 정책, 접속 기록을 먼저 정한다.</span>
+        </article>
+      </div>
+
+      <div class="failure-table-wrap">
+        <table class="failure-table">
+          <caption>도입 전에 합의할 실패 시나리오</caption>
+          <thead><tr><th>무엇이 깨질 수 있나</th><th>초기 방어선</th><th>확인할 기록</th></tr></thead>
+          <tbody>
+            <tr><td>사실이 아닌 내용을 확신해 작성</td><td>허용 출처 제한, 근거 링크 필수</td><td>검색 기록, 원문, 최종 인용</td></tr>
+            <tr><td>잘못된 대상에게 자료 전송</td><td>수신자 제한, 발송 전 사람 승인</td><td>승인자, 수신자, 발송 시각</td></tr>
+            <tr><td>과도한 범위의 데이터 열람</td><td>업무별 계정, 최소 권한, 범위 분리</td><td>접근한 문서와 시스템 로그</td></tr>
+            <tr><td>악성 문서의 지시를 업무 명령으로 오인</td><td>외부 콘텐츠와 시스템 지시 분리</td><td>입력 출처, 도구 호출 이유</td></tr>
+            <tr><td>같은 오류를 빠르게 반복</td><td>횟수·금액·속도 제한, 중단 스위치</td><td>실패 횟수, 재시도, 중단 이력</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter permission-section" id="permissions" data-title="권한 사다리" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">CONTROL</span><h2>신뢰는 말로 주지 않고<br>권한으로 설계합니다</h2></div>
+        <p class="section-intro">자동화 수준은 한 번에 올리지 않습니다. <strong>실패가 보이고 되돌릴 수 있을 때만</strong> 다음 단계로 이동합니다.</p>
+      </div>
+
+      <div class="permission-ladder" aria-label="AI 에이전트 권한의 네 단계">
+        <article class="ladder-step level-one">
+          <div class="level-mark">LEVEL 1</div>
+          <h3>읽기</h3>
+          <p>허용된 자료를 검색하고 요약한다.</p>
+          <ul><li>외부 변경 없음</li><li>출처 표시 필수</li></ul>
+        </article>
+        <article class="ladder-step level-two">
+          <div class="level-mark">LEVEL 2</div>
+          <h3>초안</h3>
+          <p>메일·문서·업무 카드의 초안을 만든다.</p>
+          <ul><li>사람이 수정·확정</li><li>자동 발송 금지</li></ul>
+        </article>
+        <article class="ladder-step level-three">
+          <div class="level-mark">LEVEL 3</div>
+          <h3>승인 후 실행</h3>
+          <p>대상과 내용을 사람이 확인한 뒤 실행한다.</p>
+          <ul><li>승인자 기록</li><li>취소 방법 확보</li></ul>
+        </article>
+        <article class="ladder-step level-four">
+          <div class="level-mark">LEVEL 4</div>
+          <h3>제한 자동화</h3>
+          <p>반복 검증된 범위 안에서 자동 실행한다.</p>
+          <ul><li>한도·빈도·대상 제한</li><li>이상 시 즉시 중단</li></ul>
+        </article>
+      </div>
+
+      <div class="promotion-rule">
+        <span>다음 단계로 올리는 조건</span>
+        <p><strong>정확성</strong>이 아니라 <strong>관찰 가능성 + 실패 시 복구 가능성 + 책임자 지정</strong>이 먼저입니다.</p>
+      </div>
+    </section>
+
+    <section class="chapter pilot-section" id="pilot" data-title="파일럿 선택" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">DECIDE</span><h2>첫 파일럿은<br>가치보다 통제 가능성이 먼저</h2></div>
+        <p class="section-intro">가장 큰 업무보다 <strong>결과를 빨리 비교하고 수정할 수 있는 업무</strong>에서 학습을 시작합니다.</p>
+      </div>
+
+      <div class="matrix-layout">
+        <div class="priority-matrix" role="img" aria-label="가로축은 통제 가능성, 세로축은 업무 가치인 파일럿 선택 매트릭스">
+          <span class="axis-y">업무 가치 ↑</span>
+          <span class="axis-x">통제 가능성 →</span>
+          <div class="quadrant watch"><strong>나중에</strong><span>가치는 크지만 데이터·권한·검증이 불명확</span></div>
+          <div class="quadrant start"><strong>먼저 시작</strong><span>반복적이고 결과 비교가 쉬우며 되돌릴 수 있음</span></div>
+          <div class="quadrant skip"><strong>보류</strong><span>가치도 낮고 운영 학습도 적음</span></div>
+          <div class="quadrant quick"><strong>연습 후보</strong><span>위험이 낮아 연결·검증 방식을 익히기 좋음</span></div>
+        </div>
+
+        <aside class="pilot-scorecard">
+          <p class="side-label">후보 업무에 묻는 질문</p>
+          <ul class="check-questions">
+            <li><span>반복성</span> 비슷한 입력과 절차가 되풀이되는가?</li>
+            <li><span>자료</span> 필요한 정보 위치와 사용 권한이 분명한가?</li>
+            <li><span>검증</span> 좋은 결과와 나쁜 결과를 사람이 구분할 수 있는가?</li>
+            <li><span>복구</span> 틀렸을 때 취소하거나 원상 복구할 수 있는가?</li>
+            <li><span>책임</span> 결과를 검토하고 운영할 담당자가 있는가?</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="pilot-template">
+        <p class="side-label">파일럿 한 문장</p>
+        <p>“<span>담당 팀</span>의 <span>반복 업무</span>에서, 에이전트가 <span>허용 자료</span>를 사용해 <span>결과물</span> 초안을 만들고, <span>책임자</span>가 승인한다.”</p>
+      </div>
+    </section>
+
+    <section class="chapter roi-section" id="roi" data-title="ROI 계산" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">ESTIMATE</span><h2>ROI는 약속이 아니라<br>검증할 가설입니다</h2></div>
+        <p class="section-intro">아래 값은 도입 효과를 보장하지 않습니다. 현재 업무량을 입력해 <strong>파일럿 전에 확인할 가치의 상한</strong>을 가늠합니다.</p>
+      </div>
+
+      <div class="calculator-shell">
+        <form class="roi-form" id="roi-form" novalidate>
+          <fieldset>
+            <legend>현재 반복 업무량</legend>
+            <label for="monthly-runs">
+              <span>월 반복 횟수</span>
+              <span class="input-wrap"><input id="monthly-runs" name="monthlyRuns" type="number" inputmode="decimal" min="0" max="1000000" step="1" placeholder="예: 40" required><em>회</em></span>
+              <small class="field-error" id="monthly-runs-error"></small>
+            </label>
+            <label for="minutes-per-run">
+              <span>회당 소요 시간</span>
+              <span class="input-wrap"><input id="minutes-per-run" name="minutesPerRun" type="number" inputmode="decimal" min="0" max="1440" step="0.1" placeholder="예: 25" required><em>분</em></span>
+              <small class="field-error" id="minutes-per-run-error"></small>
+            </label>
+            <label for="hourly-value">
+              <span>담당 업무의 시간당 가치</span>
+              <span class="input-wrap"><input id="hourly-value" name="hourlyValue" type="number" inputmode="numeric" min="0" max="1000000000" step="100" placeholder="예: 30000" required><em>원</em></span>
+              <small class="field-error" id="hourly-value-error"></small>
+            </label>
+          </fieldset>
+          <button class="primary-button" type="submit">가설 계산하기</button>
+          <p class="form-note">민감한 인건비 대신 내부에서 합의한 ‘업무 시간 가치’를 입력해도 됩니다.</p>
+        </form>
+
+        <div class="roi-result" id="roi-result" aria-live="polite">
+          <p class="result-label">잠재 절감시간 · 월간 가치</p>
+          <div class="result-number"><strong id="saved-hours">—</strong><span>시간</span></div>
+          <div class="result-value"><span>월간 시간 가치 환산</span><strong id="monthly-value">값을 입력하세요</strong></div>
+          <p id="result-explanation">세 항목을 입력하면 자동화 가능한 업무량의 이론적 상한을 계산합니다.</p>
+          <div class="reality-check">
+            <strong>실제 파일럿에서는 빼야 할 것</strong>
+            <p>사람의 검토 시간, 도구 비용, 오류 수정 시간, 운영·보안 비용. 따라서 이 값은 절감액이 아니라 검증 전 기준선입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="measure-strip">
+        <span>파일럿 전후에 함께 기록</span>
+        <ul><li>처리 시간</li><li>재작업 원인</li><li>누락·오류 유형</li><li>사람의 검토 시간</li><li>사용자 만족 이유</li></ul>
+      </div>
+    </section>
+
+    <section class="chapter roadmap-section" id="roadmap" data-title="30일 도입 로드맵" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">30-DAY PLAN</span><h2>작게 연결하고,<br>실제 기록으로 결정하기</h2></div>
+        <p class="section-intro">도입의 산출물은 데모가 아니라 <strong>계속할지, 고칠지, 멈출지 판단할 운영 기록</strong>입니다.</p>
+      </div>
+
+      <div class="roadmap">
+        <article>
+          <div class="roadmap-time"><span>WEEK</span><strong>01</strong></div>
+          <div><h3>업무를 한 장으로 정의</h3><p>시작 조건, 입력 자료, 현재 절차, 결과 형식, 완료 기준, 금지 행동을 적습니다.</p><b>산출물</b><span>업무 정의서 · 기준선 기록 · 책임자</span></div>
+        </article>
+        <article>
+          <div class="roadmap-time"><span>WEEK</span><strong>02</strong></div>
+          <div><h3>읽기와 초안만 연결</h3><p>테스트 자료 또는 제한된 실제 자료로 수행시키고 모든 출처와 행동 기록을 봅니다.</p><b>산출물</b><span>권한표 · 테스트 사례 · 실패 목록</span></div>
+        </article>
+        <article>
+          <div class="roadmap-time"><span>WEEK</span><strong>03</strong></div>
+          <div><h3>실제 업무에서 병행 운영</h3><p>기존 방식과 함께 실행해 결과, 소요 시간, 검토 시간, 오류 원인을 비교합니다.</p><b>산출물</b><span>비교 기록 · 예외 규칙 · 사용자 의견</span></div>
+        </article>
+        <article>
+          <div class="roadmap-time"><span>WEEK</span><strong>04</strong></div>
+          <div><h3>확대·수정·중단 결정</h3><p>개선 가치와 위험을 함께 검토해 권한 유지, 다음 단계 승격, 범위 축소 중 하나를 결정합니다.</p><b>산출물</b><span>결정 메모 · 운영 책임 · 다음 검토일</span></div>
+        </article>
+      </div>
+
+      <div class="decision-gate">
+        <strong>30일 뒤의 좋은 결론</strong>
+        <p>“AI가 대단하다”가 아니라 <span>어떤 조건에서는 쓸 만하고, 어떤 조건에서는 사람이 해야 하는지 알게 되었다</span>입니다.</p>
+      </div>
+    </section>
+
+    <section class="chapter checklist-section" id="tomorrow" data-title="내일 할 일" tabindex="-1">
+      <div class="section-heading">
+        <div><span class="section-kicker">START TOMORROW</span><h2>내일 할 일<br>한 장 체크리스트</h2></div>
+        <p class="section-intro">선택 내용은 이 브라우저에 자동 저장됩니다. 회의실을 나가기 전에 <strong>담당자와 첫 검토일</strong>까지 정하십시오.</p>
+      </div>
+
+      <div class="checklist-layout">
+        <div class="checklist" id="action-checklist">
+          <label><input type="checkbox" data-check="candidate"><span><strong>후보 업무 하나를 적었다</strong><small>반복되지만 사람이 판단할 핵심은 분리 가능한 일</small></span></label>
+          <label><input type="checkbox" data-check="owner"><span><strong>업무 책임자를 정했다</strong><small>AI 담당자가 아니라 결과 품질을 판단할 현업 담당자</small></span></label>
+          <label><input type="checkbox" data-check="inputs"><span><strong>허용할 자료와 금지할 자료를 나눴다</strong><small>개인정보, 고객 기밀, 영업비밀 포함 여부 확인</small></span></label>
+          <label><input type="checkbox" data-check="output"><span><strong>원하는 결과물의 예시를 골랐다</strong><small>좋은 기존 결과물과 실패 사례를 함께 준비</small></span></label>
+          <label><input type="checkbox" data-check="approval"><span><strong>사람이 승인할 지점을 표시했다</strong><small>외부 발송, 시스템 변경, 비용 발생 전에는 반드시 정지</small></span></label>
+          <label><input type="checkbox" data-check="baseline"><span><strong>현재 방식의 기준선을 기록하기로 했다</strong><small>처리 시간뿐 아니라 재작업과 검토 시간도 포함</small></span></label>
+          <label><input type="checkbox" data-check="stop"><span><strong>중단 조건과 복구 방법을 정했다</strong><small>누가 즉시 멈추고 원상 복구할 수 있는지 확인</small></span></label>
+          <label><input type="checkbox" data-check="review"><span><strong>첫 검토일을 달력에 잡았다</strong><small>확대가 아니라 계속·수정·중단을 결정하는 회의</small></span></label>
+        </div>
+
+        <aside class="checklist-summary">
+          <p class="side-label">준비 상태</p>
+          <div class="check-progress"><strong id="check-count">0 / 8</strong><span>완료</span></div>
+          <div class="check-meter" aria-hidden="true"><span id="check-meter-bar"></span></div>
+          <p id="check-message">후보 업무를 고르는 것부터 시작하세요.</p>
+          <button class="text-button" id="reset-checklist" type="button">체크 초기화</button>
+        </aside>
+      </div>
+
+      <div class="final-commitment">
+        <span>오늘의 결정</span>
+        <p>우리가 첫 번째로 맡길 일은 <strong>__________</strong>이고, 최종 책임자는 <strong>__________</strong>입니다.</p>
+      </div>
+    </section>
+
+    <section class="chapter qa-section" id="qa" data-title="Q&A" tabindex="-1">
+      <div class="qa-main">
+        <p class="section-kicker">QUESTIONS &amp; DECISIONS</p>
+        <h2>질문보다 먼저,<br>어떤 일을 맡길지<br>결정해 봅시다.</h2>
+        <p>질문을 “어떤 AI가 제일 좋은가?”에서 “우리 업무의 어느 단계까지 맡겨도 되는가?”로 바꾸면 도입이 구체적으로 시작됩니다.</p>
+      </div>
+      <aside class="qa-prompts">
+        <p class="side-label">토론을 여는 질문</p>
+        <ul>
+          <li>지금 떠올린 업무의 최종 판단자는 누구입니까?</li>
+          <li>에이전트가 읽어도 되는 자료의 경계는 어디입니까?</li>
+          <li>틀렸다는 것을 가장 빨리 알아차릴 신호는 무엇입니까?</li>
+          <li>첫 달에는 어느 권한 단계에서 멈출 것입니까?</li>
+        </ul>
+      </aside>
+      <footer class="page-footer">
+        <div><strong>AI 에이전트 실전 입문</strong><span>2026. 07. 23 · 기업인 대상</span></div>
+        <a href="#opening">처음으로 돌아가기 ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="presentation-help" id="presentation-help" aria-live="polite">
+    <span><kbd>J</kbd> / <kbd>↓</kbd> 다음</span>
+    <span><kbd>K</kbd> / <kbd>↑</kbd> 이전</span>
+    <span><kbd>Esc</kbd> 종료</span>
+  </div>
+</body>
+</html>
