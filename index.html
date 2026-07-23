@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f0df">
-  <meta name="description" content="실습 전에 10분 만에 이해하는 AI 에이전트, SOUL, MEMORY, Hermes, GJC와 tmux">
+  <meta name="description" content="실습 전에 10분 만에 이해하는 AI 에이전트, SOUL, MEMORY, 자가개선, Hermes, GJC와 tmux">
   <meta property="og:title" content="실습 전에 보는 AI 에이전트 사전지식">
   <meta property="og:description" content="내 책상 위 실제 작업환경으로 이해하는 Hermes, GJC와 tmux">
   <meta property="og:image" content="assets/hermes-gjc-workflow.jpg">
@@ -23,7 +23,7 @@
     </a>
     <nav aria-label="사전지식 목차">
       <a href="#difference">차이</a>
-      <a href="#profiles">SOUL·MEMORY</a>
+      <a href="#profiles">SOUL·MEMORY·자가개선</a>
       <a href="#workspace">내 작업환경</a>
       <a href="#roles">역할</a>
       <a href="#routing">작업 분담</a>
@@ -85,25 +85,35 @@
       <p class="one-line"><span>한 줄 설명</span> 챗봇은 답하고, 에이전트는 <b>일을 진행한다.</b></p>
     </section>
 
-    <section class="chapter profile-chapter" id="profiles" data-title="SOUL과 MEMORY" tabindex="-1">
+    <section class="chapter profile-chapter" id="profiles" data-title="SOUL·MEMORY·자가개선" tabindex="-1">
       <div class="section-heading">
         <span class="section-number">02</span>
-        <div><p class="kicker">ONE MODEL, DISTINCT ROLES</p><h2>AI 직원을 나누는<br>SOUL과 MEMORY</h2></div>
-        <p>모델이 두뇌라면 <strong>SOUL은 직책과 행동 원칙</strong>, <strong>MEMORY는 장기 업무수첩</strong>입니다.</p>
+        <div><p class="kicker">IDENTITY, CONTEXT, GROWTH</p><h2>AI를 이해하는 세 키워드<br>SOUL · MEMORY · 자가개선</h2></div>
+        <p><strong>일관된 정체성</strong>을 지키고, <strong>필요한 맥락</strong>을 기억하며, 경험에서 <strong>일하는 방법</strong>을 개선합니다.</p>
       </div>
 
-      <figure class="profile-infographic">
-        <a href="assets/secretary-representative-soul-memory.png" target="_blank" aria-label="비서와 Evidu 대표의 SOUL·MEMORY 구조 이미지 크게 보기">
-          <img src="assets/secretary-representative-soul-memory.png" alt="회장님 아래 비서 에이전트와 Evidu 대표 에이전트가 독립된 SOUL, USER, MEMORY를 가지는 구조" loading="lazy">
+      <figure class="profile-infographic primary-infographic">
+        <a href="assets/soul-memory-self-improvement.png" target="_blank" aria-label="SOUL·MEMORY·자가개선 인포그래픽 크게 보기">
+          <img src="assets/soul-memory-self-improvement.png" alt="SOUL은 판단과 행동의 방향, MEMORY는 기억하고 참고할 맥락, 자가개선은 다음 업무를 더 잘하는 방법임을 설명하는 인포그래픽">
         </a>
-        <figcaption><span>같은 AI 모델, 다른 직책·기억·권한</span><a href="assets/secretary-representative-soul-memory.png" download>이미지 저장 ↓</a></figcaption>
+        <figcaption><span>방향을 지키고 · 맥락을 기억하고 · 방법을 개선한다</span><a href="assets/soul-memory-self-improvement.png" download>이미지 저장 ↓</a></figcaption>
       </figure>
 
       <div class="profile-definitions">
         <article><b>SOUL.md</b><strong>직책과 헌법</strong><p>나는 누구이며 무엇을 책임지고, 어디에서 승인을 받아야 하는지 정합니다.</p></article>
-        <article><b>USER.md</b><strong>회장님을 이해하는 방식</strong><p>호칭, 보고 방식, 선호, 승인 기준처럼 사용자에 대한 장기 이해를 담습니다.</p></article>
-        <article><b>MEMORY.md</b><strong>장기 업무수첩</strong><p>업무 공간, 조직 구조, 환경처럼 다음 대화에서도 유지할 안정적인 사실을 기억합니다.</p></article>
+        <article><b>MEMORY.md</b><strong>장기 업무수첩</strong><p>사용자 선호, 이전 결정, 업무 환경처럼 다음 대화에도 필요한 맥락을 기억합니다.</p></article>
+        <article><b>SELF-IMPROVEMENT</b><strong>경험에서 방법 개선</strong><p>결과와 피드백을 검토해 반복 가능한 절차를 SKILL로 만들고 다음 업무에 재사용합니다.</p></article>
       </div>
+
+      <p class="profile-guardrail"><span>중요</span> 자가개선은 SOUL의 가치와 권한을 마음대로 바꾸는 것이 아닙니다. 중요한 경계는 사람이 결정합니다.</p>
+
+      <div class="profile-example-heading"><span>MY AI ORGANIZATION</span><h3>이 원리를 비서와 대표에게 적용하면</h3><p>같은 모델을 사용해도 프로필별 SOUL·USER·MEMORY가 다르기 때문에 서로 다른 AI 직원이 됩니다.</p></div>
+      <figure class="profile-infographic secondary-infographic">
+        <a href="assets/secretary-representative-soul-memory.png" target="_blank" aria-label="비서와 Evidu 대표의 SOUL·MEMORY 구조 이미지 크게 보기">
+          <img src="assets/secretary-representative-soul-memory.png" alt="회장님 아래 비서 에이전트와 Evidu 대표 에이전트가 독립된 SOUL, USER, MEMORY를 가지는 구조">
+        </a>
+        <figcaption><span>같은 AI 모델, 다른 직책·기억·권한</span><a href="assets/secretary-representative-soul-memory.png" download>이미지 저장 ↓</a></figcaption>
+      </figure>
       <p class="profile-takeaway"><span>핵심</span> 비서는 <b>회장님</b>을 중심으로, 대표는 <b>Evidu</b>를 중심으로 기억하고 행동합니다.</p>
     </section>
 

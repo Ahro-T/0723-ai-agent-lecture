@@ -5,7 +5,7 @@
 ## 설명 흐름
 
 1. 챗봇과 AI 에이전트의 차이
-2. 비서·Evidu 대표 프로필의 SOUL, USER, MEMORY 구조
+2. SOUL, MEMORY, 자가개선의 관계와 비서·Evidu 대표 프로필 구조
 3. 실제 GMKtec 서버와 노트북 작업환경
 4. Hermes, GJC, tmux의 역할
 5. 가벼운 작업의 직접 처리와 무거운·반복 작업의 위임
