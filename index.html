@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f0df">
-  <meta name="description" content="실습 전에 7분 만에 이해하는 AI 에이전트, Hermes, GJC와 tmux">
+  <meta name="description" content="실습 전에 10분 만에 이해하는 AI 에이전트, SOUL, MEMORY, Hermes, GJC와 tmux">
   <meta property="og:title" content="실습 전에 보는 AI 에이전트 사전지식">
   <meta property="og:description" content="내 책상 위 실제 작업환경으로 이해하는 Hermes, GJC와 tmux">
   <meta property="og:image" content="assets/hermes-gjc-workflow.jpg">
@@ -23,6 +23,7 @@
     </a>
     <nav aria-label="사전지식 목차">
       <a href="#difference">차이</a>
+      <a href="#profiles">SOUL·MEMORY</a>
       <a href="#workspace">내 작업환경</a>
       <a href="#roles">역할</a>
       <a href="#routing">작업 분담</a>
@@ -34,10 +35,10 @@
   <main id="main">
     <section class="chapter hero" id="start" data-title="시작" tabindex="-1">
       <div class="hero-copy">
-        <p class="kicker"><span>7 MINUTES</span> 실습 전 사전지식</p>
+        <p class="kicker"><span>10 MINUTES</span> 실습 전 사전지식</p>
         <h1>AI에게 질문하는 것을 넘어<br><em>일을 맡기는 방법</em></h1>
         <p class="hero-lead">어려운 기술 설명 대신, 제가 실제로 사용하는 책상 위 작업환경으로 AI 에이전트를 설명합니다.</p>
-        <a class="start-button" href="#difference">7분 설명 시작 <span aria-hidden="true">↓</span></a>
+        <a class="start-button" href="#difference">10분 설명 시작 <span aria-hidden="true">↓</span></a>
         <div class="takeaway"><b>오늘 기억할 한 문장</b><p>AI 에이전트는 <strong>대답만 하는 AI가 아니라, 도구를 사용해 일을 진행하고 결과를 보고하는 AI</strong>입니다.</p></div>
       </div>
 
@@ -84,9 +85,31 @@
       <p class="one-line"><span>한 줄 설명</span> 챗봇은 답하고, 에이전트는 <b>일을 진행한다.</b></p>
     </section>
 
+    <section class="chapter profile-chapter" id="profiles" data-title="SOUL과 MEMORY" tabindex="-1">
+      <div class="section-heading">
+        <span class="section-number">02</span>
+        <div><p class="kicker">ONE MODEL, DISTINCT ROLES</p><h2>AI 직원을 나누는<br>SOUL과 MEMORY</h2></div>
+        <p>모델이 두뇌라면 <strong>SOUL은 직책과 행동 원칙</strong>, <strong>MEMORY는 장기 업무수첩</strong>입니다.</p>
+      </div>
+
+      <figure class="profile-infographic">
+        <a href="assets/secretary-representative-soul-memory.png" target="_blank" aria-label="비서와 Evidu 대표의 SOUL·MEMORY 구조 이미지 크게 보기">
+          <img src="assets/secretary-representative-soul-memory.png" alt="회장님 아래 비서 에이전트와 Evidu 대표 에이전트가 독립된 SOUL, USER, MEMORY를 가지는 구조" loading="lazy">
+        </a>
+        <figcaption><span>같은 AI 모델, 다른 직책·기억·권한</span><a href="assets/secretary-representative-soul-memory.png" download>이미지 저장 ↓</a></figcaption>
+      </figure>
+
+      <div class="profile-definitions">
+        <article><b>SOUL.md</b><strong>직책과 헌법</strong><p>나는 누구이며 무엇을 책임지고, 어디에서 승인을 받아야 하는지 정합니다.</p></article>
+        <article><b>USER.md</b><strong>회장님을 이해하는 방식</strong><p>호칭, 보고 방식, 선호, 승인 기준처럼 사용자에 대한 장기 이해를 담습니다.</p></article>
+        <article><b>MEMORY.md</b><strong>장기 업무수첩</strong><p>업무 공간, 조직 구조, 환경처럼 다음 대화에서도 유지할 안정적인 사실을 기억합니다.</p></article>
+      </div>
+      <p class="profile-takeaway"><span>핵심</span> 비서는 <b>회장님</b>을 중심으로, 대표는 <b>Evidu</b>를 중심으로 기억하고 행동합니다.</p>
+    </section>
+
     <section class="chapter workspace-chapter" id="workspace" data-title="내 작업환경" tabindex="-1">
       <div class="section-heading light-heading">
-        <span class="section-number">02</span>
+        <span class="section-number">03</span>
         <div><p class="kicker">REAL WORKSPACE</p><h2>책상 위 작은 서버가<br>나의 AI 사무실</h2></div>
         <p>노트북이나 Discord로 요청하면, GMKtec 서버에서 AI 작업이 실행되고 결과가 돌아옵니다.</p>
       </div>
@@ -114,7 +137,7 @@
 
     <section class="chapter" id="roles" data-title="세 가지 역할" tabindex="-1">
       <div class="section-heading">
-        <span class="section-number">03</span>
+        <span class="section-number">04</span>
         <div><p class="kicker">THREE COMPONENTS</p><h2>세 가지만 기억하면 됩니다</h2></div>
         <p>기술 이름보다 <strong>누가 무엇을 담당하는가</strong>로 이해하면 쉽습니다.</p>
       </div>
@@ -148,7 +171,7 @@
 
     <section class="chapter routing-chapter" id="routing" data-title="작업 분담" tabindex="-1">
       <div class="section-heading">
-        <span class="section-number">04</span>
+        <span class="section-number">05</span>
         <div><p class="kicker">DIRECT OR DELEGATE</p><h2>Hermes가 먼저<br>작업의 무게를 판단합니다</h2></div>
         <p>모든 요청에 GJC를 쓰지 않습니다. 빠른 일은 바로 처리하고, 오래 걸리는 일만 위임합니다.</p>
       </div>
@@ -190,7 +213,7 @@
 
     <section class="chapter practice-chapter" id="practice" data-title="실습 시작" tabindex="-1">
       <div class="section-heading light-heading">
-        <span class="section-number">05</span>
+        <span class="section-number">06</span>
         <div><p class="kicker">NOW, LET'S PRACTICE</p><h2>이제 설명은 끝.<br>직접 맡겨봅시다.</h2></div>
         <p>실습에서는 기능을 외우지 않고, <strong>요청 → 실행 → 확인</strong>의 흐름을 직접 경험합니다.</p>
       </div>

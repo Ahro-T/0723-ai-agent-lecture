@@ -1,3 +1,18 @@
+@font-face {
+  font-family: "Lecture Sans KR";
+  src: url("assets/NotoSansKR-Subset-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 699;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lecture Sans KR";
+  src: url("assets/NotoSansKR-Subset-ExtraBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700 950;
+  font-display: swap;
+}
+
 :root {
   --paper: #f6f0df;
   --paper-light: #fffdf6;
@@ -27,7 +42,7 @@ body {
   background:
     radial-gradient(circle at 15% 20%, rgba(121,92,46,.055) 0 1px, transparent 1.5px) 0 0 / 17px 17px,
     var(--paper);
-  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: "Lecture Sans KR", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   line-height: 1.65;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -102,6 +117,23 @@ button { color: inherit; font: inherit; }
 .versus { display: grid; width: 58px; height: 58px; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--red-soft); font-weight: 950; transform: rotate(-7deg); }
 .one-line { margin: 55px auto 0; text-align: center; font-size: clamp(20px, 2.5vw, 30px); }
 .one-line span { margin-right: 10px; color: var(--red); font-size: 12px; font-weight: 950; }
+
+.profile-infographic { margin: 0 auto; padding: 12px 12px 0; border: 2px solid var(--ink); border-radius: 14px 11px 16px 10px; background: var(--paper-light); box-shadow: 10px 12px 0 rgba(32,34,31,.15); transform: rotate(-.15deg); }
+.profile-infographic > a { display: block; overflow: hidden; border: 1px solid rgba(32,34,31,.18); }
+.profile-infographic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.profile-infographic figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 11px 3px; color: var(--muted); font-size: 12px; }
+.profile-infographic figcaption a { color: var(--blue); font-weight: 900; }
+.profile-definitions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
+.profile-definitions article { min-height: 190px; padding: 23px; border: 2px solid var(--ink); border-radius: 13px 10px 15px 11px; background: var(--paper-light); box-shadow: 4px 5px 0 rgba(32,34,31,.12); }
+.profile-definitions article:nth-child(1) { background: var(--green-soft); transform: rotate(-.35deg); }
+.profile-definitions article:nth-child(2) { background: var(--yellow-soft); transform: rotate(.3deg); }
+.profile-definitions article:nth-child(3) { background: var(--purple-soft); transform: rotate(-.2deg); }
+.profile-definitions b, .profile-definitions strong { display: block; }
+.profile-definitions b { color: var(--blue); font-size: 12px; letter-spacing: .08em; }
+.profile-definitions strong { margin-top: 8px; font-size: 21px; }
+.profile-definitions p { margin: 10px 0 0; color: var(--muted); }
+.profile-takeaway { margin: 42px auto 0; padding: 20px 24px; border: 2px solid var(--ink); background: var(--paper-light); box-shadow: 5px 6px 0 rgba(32,34,31,.13); text-align: center; font-size: clamp(18px, 2.1vw, 25px); }
+.profile-takeaway span { margin-right: 12px; color: var(--red); font-size: 12px; font-weight: 950; }
 
 .workspace-chapter { z-index: 0; color: #f5f0e3; border: 0; }
 .workspace-chapter::before, .practice-chapter::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; background: #1c2423; transform: translateX(-50%); }
@@ -205,6 +237,8 @@ body.presentation .presentation-help { display: block; }
   .compare-grid { grid-template-columns: 1fr; }
   .versus { margin: -8px auto; }
   .compare-card { min-height: 0; }
+  .profile-definitions { grid-template-columns: 1fr; }
+  .profile-definitions article { min-height: 0; transform: none !important; }
   .workspace-layout { grid-template-columns: 1fr; }
   .workspace-image { max-width: 720px; margin: 0 auto; }
   .role-grid { grid-template-columns: 1fr; }
@@ -235,6 +269,10 @@ body.presentation .presentation-help { display: block; }
   .section-heading h2 { font-size: clamp(31px, 10vw, 44px); }
   .section-heading > p { grid-column: 1 / -1; font-size: 16px; }
   .compare-card { padding: 21px; }
+  .profile-infographic { padding: 6px 6px 0; transform: none; }
+  .profile-infographic figcaption { flex-direction: column; }
+  .profile-definitions { margin-top: 28px; }
+  .profile-takeaway { text-align: left; }
   .workspace-image figcaption { flex-direction: column; }
   .workspace-chapter blockquote { text-align: left; }
   .role-card { padding: 22px; }
